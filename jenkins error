@@ -1,0 +1,110 @@
+ sed -i s/_REPLICA_COUNT_/1/g ./resources/prd/apigw/ruc/apigw-tv-sse-values.yaml
+[Pipeline] sh
++ sed -i s/__dd_tag_version__/24/g ./resources/prd/apigw/ruc/apigw-tv-sse-values.yaml
+[Pipeline] sh
++ sed -i s/_TOPOLOGY_LABEL_/wise30-prd-ruc-apigw-tv-sse/g ./resources/prd/apigw/ruc/apigw-tv-sse-values.yaml
+[Pipeline] sh
++ set +x
+[Pipeline] readJSON
+Scripts not permitted to use staticMethod groovy.json.JsonOutput toJson java.lang.Object. Administrators can decide whether to approve or reject this signature.
+[Pipeline] echo
+[경고] wise30-prd-ruc-apigw-tv-sse 배포 전 스냅샷 실패, 거부 시 argocd app rollback 으로 대체합니다: org.jenkinsci.plugins.scriptsecurity.sandbox.RejectedAccessException: Scripts not permitted to use staticMethod groovy.json.JsonOutput toJson java.lang.Object
+[Pipeline] sh
++ rm -f argocd-restore-ruc.json
+[Pipeline] withVault
+Retrieving secret: kv_aws/csr-110225
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] readYaml
+[Pipeline] writeYaml
+[Pipeline] sh
+Warning: A secret was passed to "sh" using Groovy String interpolation, which is insecure.
+		 Affected argument(s) used the following variable(s): [TOKEN]
+		 See https://jenkins.io/redirect/groovy-string-interpolation for details.
++ echo '[ArgoCD - ValueFileOverride]'
+[ArgoCD - ValueFileOverride]
++ argocd app set wise30-prd-ruc-apigw-tv-sse --grpc-web --values-literal-file ./resources/prd/apigw/ruc/apigw-tv-sse-values.yaml --auth-token **** --server argocd.internal.wiselg.com
+time="2026-12-08T14:24:24+09:00" level=fatal msg="rpc error: code = InvalidArgument desc = application spec for wise30-prd-ruc-apigw-tv-sse is invalid: InvalidSpecError: Unable to generate manifests in : rpc error: code = Unknown desc = `helm template . --name-template wise30-prd-ruc-apigw-tv-sse --namespace ns-ruc-apigw-tv-sse --kube-version 1.33 --set image.tag=18 --set podDisruptionBudget.minAvailable= --set podDisruptionBudget.maxUnavailable=1 --values /tmp/3b2e7ea7-ab2b-4e82-85e4-19844aa791c4 <api versions removed> --include-crds` failed exit status 1: Error: YAML parse error on ecr-an2-wise30-prd-helm-rollout/templates/rollout.yaml: error converting YAML to JSON: yaml: line 151: did not find expected key%0A%0AUse --debug flag to render out invalid YAML"
+[Pipeline] }
+[Pipeline] // withVault
+[Pipeline] sh
++ set +x
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] echo
+[경고] Argo Deploy 실패 — 이 RIC 은 Smoke Test 부터 건너뜁니다 (ric=ruc): hudson.AbortException: script returned exit code 20
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke Test)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+==================== [1/1] RIC ruc 은 이전 단계 실패로 Smoke Test 를 건너뜁니다 ====================
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion Approval)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+[SKIP] Promotion 대상 RIC가 없습니다.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Healthy Check)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] error
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
++ rm -f .backend-curl.cfg 'backend-api-request-*.json' 'backend-api-response-*.json' 'argocd-restore-*.json'
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: 일부 RIC 배포가 실패했습니다:
+  - ruc: hudson.AbortException: script returned exit code 20
+Finished: FAILURE
